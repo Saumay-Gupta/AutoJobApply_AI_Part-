@@ -1,0 +1,22 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Local Qdrant database
+qdrant_data/
+
+# Uploaded files
+images/
+resumes/
+tests/
+
+# IDE settings
+.vscode/
+.idea/

@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+python-docx
+easyocr
+phonenumbers
+sentence-transformers
+qdrant-client
+langchain-text-splitters
+python-dotenv
+groq
