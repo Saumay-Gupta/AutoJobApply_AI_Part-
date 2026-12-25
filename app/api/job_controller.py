@@ -69,6 +69,7 @@ def process_job_description(
 
     except Exception:
         # Avoid exposing API keys or internal error details
+        print("JOB MATCHING ERROR:", repr(e))
         raise HTTPException(
             status_code=500,
             detail="Unable to analyse resumes. Please try again."
@@ -136,13 +137,20 @@ async def analyze_image(
 
         try:
             job_description = ocr_service.extract_text(
-                image_bytes
+                image_bytes,
+                content_type=image.content_type
+            )
+
+        except ValueError as e:
+            raise HTTPException(
+                status_code=400,
+                detail=str(e)
             )
 
         except Exception:
             raise HTTPException(
-                status_code=400,
-                detail="Unable to process the uploaded image."
+                status_code=502,
+                detail="Image extraction service failed. Please try again."
             )
         
         # print("IMAGE USER ID:", repr(user_id))
